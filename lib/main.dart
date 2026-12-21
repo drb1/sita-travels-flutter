@@ -1,4 +1,6 @@
 import 'package:flutter/foundation.dart';
+// Keep the legacy Material import until the UI migration is tested.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -17,7 +19,7 @@ bool firstParty(Uri uri) =>
 class Journey {
   const Journey(this.id, this.from, this.to);
   final String id, from, to;
-  String get label => from + ' → ' + to;
+  String get label => '$from → $to';
 }
 const journeys = <Journey>[
   Journey('delhi-butwal', 'Delhi', 'Butwal'),
@@ -67,17 +69,23 @@ class _HomePageState extends State<HomePage> {
     try {
       await prefs.setStringList('saved_routes', next.toList());
     } catch (_) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Unable to save route on this device.')));
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Unable to save route on this device.')));
+      }
     }
   }
   Future<void> external(Uri uri) async {
     try {
       if (await launchUrl(uri, mode: LaunchMode.externalApplication,
-          webOnlyWindowName: '_blank')) return;
+          webOnlyWindowName: '_blank')) {
+        return;
+      }
     } catch (_) { }
-    if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Unable to open the travel website.')));
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Unable to open the travel website.')));
+    }
   }
   void open(String title, String path) {
     final uri = Uri.parse(baseUrl + path);
