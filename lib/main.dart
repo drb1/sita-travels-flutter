@@ -38,7 +38,14 @@ class SitaTravelsApp extends StatelessWidget {
       colorScheme: ColorScheme.fromSeed(seedColor: brandGreen),
       scaffoldBackgroundColor: const Color(0xFFF5F8F7),
     ),
-    home: const HomePage(),
+    // Launch the live website immediately on Android. Flutter Web retains its
+    // browser-compatible landing page because webview_flutter is mobile-only.
+    home: kIsWeb
+        ? const HomePage()
+        : BookingPage(
+            title: 'Sita Travels',
+            initialUrl: Uri.parse('$baseUrl/'),
+          ),
   );
 }
 
@@ -276,7 +283,7 @@ class _BookingPageState extends State<BookingPage> {
             child: Center(child: Column(
               mainAxisSize: MainAxisSize.min, children: [
                 const Icon(Icons.wifi_off, size: 48, color: brandGreen),
-                const Text('Unable to load the booking page.'),
+                const Text('Unable to load Sita Travels.'),
                 FilledButton(
                   onPressed: () {
                     setState(() => failed = false);
