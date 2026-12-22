@@ -262,17 +262,6 @@ class _BookingPageState extends State<BookingPage> {
       }
     },
     child: Scaffold(
-      appBar: AppBar(title: Text(widget.title), actions: [
-        IconButton(
-          tooltip: 'Refresh',
-          icon: const Icon(Icons.refresh),
-          onPressed: () => controller.reload()),
-        IconButton(
-          tooltip: 'Open booking in browser',
-          icon: const Icon(Icons.open_in_browser),
-          onPressed: () => launchUrl(widget.initialUrl,
-            mode: LaunchMode.externalApplication)),
-      ]),
       body: SafeArea(child: Column(children: [
         if (progress < 100 && !failed)
           LinearProgressIndicator(value: progress / 100),
